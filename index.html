@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <title>Feishu OAuth Bridge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <body>
+    <p>正在返回 App… 若未自动跳转，请点下面链接。</p>
+    <a id="fallback" href="#">返回 App</a>
+    <script>
+      (function () {
+        const params = new URLSearchParams(location.search);
+        const code = params.get('code') || '';
+        const state = params.get('state') || '';
+        const appUrl = 'stepcheckin://oauth-callback'
+          + '?code=' + encodeURIComponent(code)
+          + '&state=' + encodeURIComponent(state);
+        location.replace(appUrl);
+        document.getElementById('fallback').setAttribute('href', appUrl);
+      })();
+    </script>
+  </body>
+</html>
